@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Proyecto</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="ui">
+            <h2>Laboratorio Fractal</h2>
+            <div class="status">Inicializando sistema...</div>
+        </div>
+        <canvas id="glcanvas"></canvas>
+        <script src="app.js" defer></script>
+        <div id="ui">
+            <h2>Laboratorio Fractal</h2>
+            
+            <div style="margin-bottom:10px;">
+                <label>Nutrientes (Forma)</label>
+                <input type="range" id="nutrientes" min="-1.0" max="1.0" step="0.01" value="0.28">
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <label>Temperatura (Velocidad)</label>
+                <input type="range" id="temperatura" min="0.0" max="5.0" step="0.1" value="1.0">
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <label>Zoom (Densidad)</label>
+                <input type="range" id="zoom" min="1.0" max="10.0" step="0.1" value="3.0">
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <label>Toxicidad (Color)</label>
+                <input type="range" id="toxicidad" min="0.0" max="2.0" step="0.01" value="0.0">
+            </div>
+        </div>
+    </body>
+</html>
