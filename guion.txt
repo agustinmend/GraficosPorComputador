@@ -1,0 +1,60 @@
+SECCIÓN 1: INTRO CASUAL (30 seg)[Jussel - Natural, relajado]Bueno, hola a todos. Somos Jussel y Agustín del Grupo 4, y hoy vamos a hablar de fractales... pero no de los normales que ya vimos en clase.
+
+[Agustín - Como conversando]Sí, o sea, todos conocemos el triángulo de Sierpinski y el copo de nieve de Koch, ¿no? Esos que se repiten una y otra vez. Pero resulta que hay otros fractales que básicamente... nacen solos de una ecuación. Y son los que usamos en nuestro proyecto de las bacterias.
+
+[Jussel - Con curiosidad genuina]Y lo más curioso de esto es que estos fractales tienen que ver con el caos. Literal, con sistemas caóticos. Y nosotros los programamos sin darnos cuenta de toda la teoría matemática que había detrás hasta que leímos los capítulos.
+
+[Pausa de 2 segundos] SECCIÓN 2: EXPLICANDO LOS CONCEPTOS (1 min 20 seg)
+
+[Agustín - Explicativo pero casual]Bueno, entonces... ¿qué hace diferente a estos fractales? Mandelbrot explica que Los fractales normales necesitan instrucciones paso a paso: "Primero haz esto, luego esto otro, ahora repite". ¿Sí?
+
+[Jussel - Complementando]Exacto, como el copo de nieve: dibujas un triángulo, le agregas picos a cada lado, repites el proceso. Paso por paso. Pero los fractales no-lineales son más... automáticos, digamos. Les das una fórmula matemática y ellos solos se generan.
+
+[Agustín - Poniendo ejemplo]Ajá. Por ejemplo, hay una fórmula súper basica: agarras un número complejo z, lo elevas al cuadrado, le restas otro número que se llama mu, y repites eso varias veces. Ya. Eso es todo.
+
+[Jussel - Sorprendido]Y de esa fórmula tan básica salen las curvas de Julia. Se ven muy chidas la verdad. Parecen dragones, parecen plantas... de todo.
+
+[Agustín - Agregando dato importante]Y Mandelbrot descubrió algo que se llama el "Separador S". Básicamente es como una frontera invisible en el plano complejo. Si tu parámetro mu está dentro de esa frontera, obtienes curvas bonitas y conectadas. Si está afuera, obtienes como... polvo fractal, todo desconectado.
+
+[Jussel - Conectando ideas]Ah, y también habla de "atractores fractales". Suena raro pero es fácil de entender: imagínate que tiras agua en el zinc, el agua siempre termina yendo al centro, ¿no? Ese centro es como un atractor. Bueno, en matemáticas hay atractores que son fractales. Las trayectorias convergen hacia formas fractales.
+
+[Agustín - Reflexivo]Es medio alucinante porque estos atractores aparecen en la naturaleza. Mandelbrot dice que el clima tiene atractores fractales, la turbulencia del agua... Un montón de cosas que parecen caóticas en realidad tienen esta geometría fractal escondida.
+
+SECCIÓN 3: NUESTRO PROYECTO 
+[Jussel - Emocionado pero natural]Y bueno, acá viene la parte que mas nos impresiono. Nosotros hicimos una simulación de bacterias con WebGL para el proyecto, y resulta que... estamos usando exactamente esta teoría de Mandelbrot.
+
+[Agustín - Explicando sin tecnicismos excesivos]Claro, o sea, cada bacteria que ven en pantalla no es un dibujito estático. Cada una está ejecutando la fórmula de Mandelbrot en tiempo real. La GPU calcula z al cuadrado menos c, y lo hace 16 veces por cada bacteria, 60 veces por segundo.
+
+[Jussel - Describiendo visualmente]Entonces es como si tuvieras cientos de mini conjuntos de Julia moviéndose por la pantalla. Por eso se ven tan... orgánicas, tan vivas. Porque matemáticamente están siguiendo las mismas reglas que usa la naturaleza para generar formas complejas.[Agustín - Conectando con interfaz]¿Se acuerdan de los sliders que pusimos en la interfaz? "Nutrientes", "temperatura", "toxicidad"... Bueno, esas weas cambian el parámetro mu de la fórmula.
+
+[Jussel - Revelando conexión]Entonces cuando mueves ese slider, literalmente estás cruzando el Separador S de Mandelbrot. Por eso las bacterias cambian de forma tan drásticamente. Estás saltando entre diferentes tipos de conjuntos de Julia. Es como viajar por el espacio de parámetros.
+
+[Agustín - Detalle técnico pero explicado simple]Y la "toxicidad" cambia los colores usando una función palette. Básicamente rota los colores en el espectro usando cosenos. Por eso cuando subes la toxicidad se ponen verdes y moradas, como tóxicas pues.
+
+[Jussel - Aspecto de programación]En el fragment shader hay un ciclo for que va de 0 a 16, y en cada iteración calcula z al cuadrado menos c. Eso es literalmente la iteración de Mandelbrot. Y hay una condición que dice: "si el punto se va muy lejos, para de iterar". Ese es el criterio de escape del conjunto.
+
+[Agustín - Asombrado]Es increíble porque nosotros empezamos programando esto pensando "ah, se ve bonito, funciona". Pero después de leer estos capítulos nos dimos cuenta: estamos implementando teoría que desarrolló Poincaré y que Mandelbrot formalizó.
+
+SECCIÓN 4: POR QUÉ IMPORTA (50 seg)
+
+[Jussel - Más serio pero accesible]Bueno, ¿y para qué sirve todo esto aparte de hacer animaciones? Resulta que tiene aplicaciones en un montón de áreas.
+
+[Agustín - Dando ejemplos concretos]Mandelbrot explica cómo las pompas de jabón forman redes fractales con dimensión 1.31. Que está entre una línea y una superficie. La naturaleza usa eso para minimizar energía superficial.
+
+[Jussel - Otro ejemplo]Y en meteorología, el famoso "efecto mariposa" viene de los atractores de Lorenz, que tienen dimensión fractal 2.06. No es una superficie plana ni un volumen sólido. Es algo intermedio. Y por eso el clima es tan difícil de predecir a largo plazo.
+
+[Agustín - Aplicación en computación]En computación gráfica esto está en todos lados. Cuando generan fuego en un videojuego, cuando hacen nubes en Blender, cuando simulan explosiones en películas... todo usa estas transformaciones iterativas no-lineales.[Jussel - Aplicación biológica]Y nuestra simulación de bacterias, aunque es principalmente visual, podría usarse para modelar cómo crecen colonias reales de microorganismos. O patrones de propagación de enfermedades. Porque muchos sistemas biológicos siguen dinámicas caóticas con atractores fractales.
+
+SECCIÓN 5: CIERRE REFLEXIVO (30 seg)
+
+[Agustín - Conclusivo pero humilde]Entonces... al final este proyecto fue mucho más que solo usar WebGL. Fue conectar matemáticas de hace más de un siglo con programación moderna de shaders.
+
+[Jussel - Inspirador pero natural]Y lo que más nos sorprendió es que ecuaciones súper simples pueden generar complejidad infinita. Como z al cuadrado menos mu. Solo eso. Cuatro símbolos. Y de ahí salen todas esas formas increíbles.
+
+[Agustín - Reflexivo]Mandelbrot tiene una frase que nos gustó mucho: "Los fractales no son más extraños que las costas o las montañas". O sea, esto no es matemática abstracta que no sirve para nada. Es literalmente la geometría que usa la naturaleza.
+
+[Jussel - Cerrando]Bueno, ese fue nuestro podcast sobre fractales no-lineales. Somos Jussel y Agustín del Grupo 4.
+
+[Agustín - Despedida amigable]Esperamos que les haya servido para entender un poco mejor estos conceptos. ¡Gracias por escuchar!
+
+[Ambos - Natural]¡Nos vemos!
